@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102a43">
+<title>Roadwise — Car Care Tracker</title>
+<style>
+:root{--ink:#172b4d;--muted:#66788a;--line:#e5ebf1;--bg:#f4f7fb;--card:#fff;--navy:#102a43;--teal:#087e8b;--teal2:#e7f5f5;--red:#b42318;--amber:#9a6700;--shadow:0 8px 28px rgba(16,42,67,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1220px;margin:auto;padding:28px 24px 60px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:13px}.brand-mark{width:44px;height:44px;border-radius:13px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:22px}.brand h1{font-size:22px;line-height:1.1;margin:0}.brand p{margin:4px 0 0;color:var(--muted);font-size:13px}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.btn{border:1px solid transparent;border-radius:9px;padding:10px 15px;font-weight:650;transition:.15s}.btn-primary{background:var(--teal);color:white}.btn-primary:hover{background:#066a75}.btn-secondary{background:#fff;border-color:var(--line);color:var(--ink)}.btn-secondary:hover{background:#f8fafc}.btn-danger{background:#fff1f0;color:var(--red);border-color:#ffd5d2}.btn-small{padding:6px 10px;font-size:13px}.settings{display:flex;gap:8px}.settings select{width:auto;min-width:76px}.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);padding:21px;margin-bottom:20px}.hero{background:linear-gradient(115deg,#102a43,#164e63);color:white;border:0;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:25px 28px}.hero h2{margin:0 0 5px;font-size:22px}.hero p{margin:0;color:#d4e4ee}.hero-badge{border:1px solid #6c93a8;background:#ffffff12;border-radius:12px;padding:12px 16px;text-align:center;min-width:125px}.hero-badge strong{display:block;font-size:23px}.hero-badge span{font-size:12px;color:#d4e4ee}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:17px 18px;box-shadow:var(--shadow)}.stat .label{font-size:12px;color:var(--muted);font-weight:650;text-transform:uppercase;letter-spacing:.05em}.stat .value{font-size:25px;font-weight:750;margin-top:5px;letter-spacing:-.03em}.stat .hint{font-size:12px;color:var(--muted);margin-top:2px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.section-head h2{font-size:17px;margin:0}.section-head p{font-size:13px;color:var(--muted);margin:3px 0 0}.car-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:13px}.car-card{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}.car-title{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.car-title h3{margin:0;font-size:16px}.plate{display:inline-block;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:5px;padding:2px 7px;font-size:11px;font-weight:700;letter-spacing:.05em;margin-top:7px}.car-meta{color:var(--muted);font-size:13px;margin:12px 0}.car-actions{display:flex;gap:7px;flex-wrap:wrap}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field label{display:block;font-size:13px;font-weight:650;margin-bottom:5px}.field input,.field select,.filters select,.settings select{width:100%;padding:10px 11px;border:1px solid #d6dee7;border-radius:8px;background:#fff;color:var(--ink);min-height:42px}.field input:focus,.field select:focus,.filters select:focus,.settings select:focus{outline:3px solid #087e8b22;border-color:var(--teal)}.form-actions{display:flex;gap:9px;margin-top:16px}.hidden{display:none!important}.filters{display:flex;gap:9px;flex-wrap:wrap}.filters select{width:auto;min-width:150px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:680px}th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.055em;background:#f8fafc;padding:11px 12px}td{padding:13px 12px;border-top:1px solid var(--line);font-size:13px}tbody tr:hover{background:#fbfdff}.pill{display:inline-block;border-radius:20px;padding:3px 8px;font-size:11px;font-weight:700;background:var(--teal2);color:#08616a}.pill.mileage{background:#edf2ff;color:#344da1}.row-actions{display:flex;gap:6px}.empty{text-align:center;padding:35px 15px;color:var(--muted)}.empty strong{display:block;color:var(--ink);margin-bottom:4px}.notice{border-radius:9px;background:#fff8e6;color:#805b00;padding:10px 12px;font-size:13px;margin-bottom:13px}.footer{text-align:center;color:#8a98a8;font-size:12px;padding:12px}.modal-backdrop{position:fixed;inset:0;background:#0b1f33a6;display:grid;place-items:center;padding:18px;z-index:5}.modal{background:#fff;width:min(560px,100%);max-height:90vh;overflow:auto;border-radius:16px;padding:22px;box-shadow:0 24px 70px #0003}.modal h2{margin:0 0 17px;font-size:19px}.modal-head{display:flex;justify-content:space-between;align-items:center}.icon-btn{border:0;background:#f1f5f9;border-radius:8px;width:34px;height:34px;font-size:20px;color:var(--ink)}.toast{position:fixed;right:22px;bottom:22px;background:#102a43;color:#fff;padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);z-index:10}.muted{color:var(--muted)}@media(max-width:760px){.app{padding:18px 14px 40px}.topbar{align-items:flex-start;flex-direction:column}.toolbar{width:100%}.toolbar>.btn{flex:1}.settings{width:100%}.settings select{flex:1}.stats{grid-template-columns:repeat(2,1fr)}.hero{align-items:flex-start;flex-direction:column}.hero-badge{width:100%;text-align:left}.form-grid{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.filters,.filters select{width:100%}}@media(max-width:380px){.stats{grid-template-columns:1fr 1fr}.stat{padding:13px}.stat .value{font-size:21px}}
+.donate-btn {
+    background-color: #0070ba;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 10px 18px;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.2s;
+}
+
+.donate-btn:hover {
+    background-color: #005c99;
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark" aria-hidden="true">⌁</div><div><h1>Roadwise</h1><p>Your vehicle care, in one place</p></div></div>
+    <div class="toolbar">
+      <div class="settings">
+        <select id="unitSetting" aria-label="Distance unit"><option value="km">Kilometres (km)</option><option value="mi">Miles (mi)</option></select>
+        <select id="currencySetting" aria-label="Currency"><option value="EUR">EUR €</option><option value="USD">USD $</option><option value="GBP">GBP £</option><option value="CAD">CAD $</option><option value="AUD">AUD $</option></select>
+      </div>
+      <button class="btn btn-secondary" id="exportBtn" type="button">Export data</button>
+      <button class="btn btn-primary" id="addCarBtn" type="button">＋ Add vehicle</button>
+ 
+<a href="https://paypal.me/F324"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="donate-btn">
+   ♥ Donate via PayPal
+</a>
+
+   </div>
+  </header>
+
+  <section class="panel hero">
+    <div><h2>Stay ahead of every mile.</h2><p>Keep your vehicles, service history and mileage records organised.</p></div>
+    <div class="hero-badge"><strong id="vehicleCountHero">0</strong><span>vehicles tracked</span></div>
+  </section>
+
+  <section class="stats" aria-label="Overview">
+    <div class="stat"><div class="label">Vehicles</div><div class="value" id="statCars">0</div><div class="hint">In your garage</div></div>
+    <div class="stat"><div class="label">Maintenance visits</div><div class="value" id="statServices">0</div><div class="hint">Service records saved</div></div>
+    <div class="stat"><div class="label">Total recorded cost</div><div class="value" id="statCost">€0.00</div><div class="hint">Across all vehicles</div></div>
+    <div class="stat"><div class="label">Latest odometer</div><div class="value" id="statOdometer">—</div><div class="hint">Most recent reading</div></div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><div><h2>Your garage</h2><p>Manage the vehicles you want to keep track of.</p></div></div>
+    <div id="carsGrid" class="car-grid"></div>
+  </section>
+
+  <section class="panel" id="recordPanel">
+    <div class="section-head"><div><h2 id="recordFormTitle">Add a record</h2><p>Log a service visit or update a vehicle's odometer.</p></div></div>
+    <div id="noCarsNotice" class="notice hidden">Add a vehicle to your garage before recording maintenance or mileage.</div>
+    <form id="recordForm">
+      <div class="form-grid">
+        <div class="field"><label for="recordCar">Vehicle</label><select id="recordCar" required></select></div>
+        <div class="field"><label for="recordKind">Record type</label><select id="recordKind"><option value="maintenance">Maintenance</option><option value="mileage">Mileage update</option></select></div>
+        <div class="field"><label for="recordDate">Date</label><input id="recordDate" type="date" required></div>
+        <div class="field" id="serviceField"><label for="serviceType">Service type</label><select id="serviceType"><option>Oil change</option><option>Tire replacement</option><option>Brake repair</option><option>Inspection</option><option>Battery</option><option>Other</option></select></div>
+        <div class="field"><label for="recordOdometer">Odometer (<span class="unit-label">km</span>)</label><input id="recordOdometer" type="number" min="0" step="1" placeholder="e.g. 82500" required></div>
+        <div class="field" id="costField"><label for="recordCost">Cost (<span class="currency-label">EUR</span>)</label><input id="recordCost" type="number" min="0" step="0.01" placeholder="e.g. 89.90"></div>
+        <div class="field hidden" id="notesField" style="grid-column:1/-1"><label for="recordNotes">Notes (optional)</label><input id="recordNotes" type="text" maxlength="240" placeholder="Details, parts used, workshop…"></div>
+      </div>
+      <div class="form-actions"><button class="btn btn-primary" id="saveRecordBtn" type="submit">Save record</button><button class="btn btn-secondary hidden" id="cancelEditBtn" type="button">Cancel edit</button></div>
+    </form>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><div><h2>Activity history</h2><p>All your saved service and mileage records.</p></div>
+      <div class="filters">
+        <select id="filterCar" aria-label="Filter by vehicle"><option value="all">All vehicles</option></select>
+        <select id="filterType" aria-label="Filter by record type"><option value="all">All record types</option><option value="maintenance">Maintenance</option><option value="mileage">Mileage</option></select>
+        <select id="sortOrder" aria-label="Sort history"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select>
+      </div>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Vehicle</th><th>Date</th><th>Record</th><th>Odometer</th><th>Cost</th><th>Actions</th></tr></thead><tbody id="historyBody"></tbody></table></div>
+    <div id="historyEmpty" class="empty hidden"><strong>No records yet</strong>Your maintenance and mileage activity will appear here.</div>
+  </section>
+  <div class="footer">Roadwise stores your data locally in this browser. Export a backup regularly.</div>
+</div>
+
+<div id="carModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="carModalTitle">
+  <div class="modal">
+    <div class="modal-head"><h2 id="carModalTitle">Add a vehicle</h2><button class="icon-btn" id="closeCarModal" type="button" aria-label="Close">×</button></div>
+    <form id="carForm">
+      <div class="form-grid">
+        <div class="field"><label for="carMake">Make</label><input id="carMake" maxlength="40" required placeholder="e.g. Toyota"></div>
+        <div class="field"><label for="carModel">Model</label><input id="carModel" maxlength="40" required placeholder="e.g. Corolla"></div>
+        <div class="field"><label for="carYear">Year</label><input id="carYear" type="number" min="1900" max="2100" required placeholder="e.g. 2022"></div>
+        <div class="field"><label for="carPlate">Registration / plate</label><input id="carPlate" maxlength="20" required placeholder="e.g. ABC-123"></div>
+      </div>
+      <div class="form-actions"><button class="btn btn-primary" type="submit">Save vehicle</button><button class="btn btn-secondary" id="cancelCarModal" type="button">Cancel</button></div>
+    </form>
+  </div>
+</div>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const STORAGE_KEY = 'roadwise-data-v2';
+  const LEGACY_CARS = 'cars', LEGACY_RECORDS = 'records';
+  let cars = [], records = [], editingRecordId = null, editingCarId = null, toastTimer;
+
+  const uid = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+  const today = () => new Date().toISOString().slice(0,10);
+  const escapeText = value => String(value ?? '');
+  function load() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved && Array.isArray(saved.cars) && Array.isArray(saved.records)) {
+        cars = saved.cars; records = saved.records; return;
+      }
+      const oldCars = JSON.parse(localStorage.getItem(LEGACY_CARS) || '[]');
+      const oldRecords = JSON.parse(localStorage.getItem(LEGACY_RECORDS) || '[]');
+      cars = Array.isArray(oldCars) ? oldCars.map(c => ({id:uid(),make:c.make||'',model:c.model||'',year:c.year||'',plate:c.licensePlate||''})) : [];
+      records = Array.isArray(oldRecords) ? oldRecords.map(r => ({id:uid(),carId:cars[Number(r.carIndex)]?.id || null,type:r.type==='mileage'?'mileage':'maintenance',date:r.date||today(),serviceType:r.serviceType||'Maintenance',odometer:Number(r.odometer)||0,cost:Number(r.cost)||0,notes:''})) : [];
+      persist();
+    } catch { cars=[]; records=[]; }
+  }
+  function persist() { localStorage.setItem(STORAGE_KEY, JSON.stringify({cars,records})); }
+  function notify(message) { $('toast').textContent=message; $('toast').classList.remove('hidden'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),2600); }
+  function unit() { return $('unitSetting').value; }
+  function currency() { return $('currencySetting').value; }
+  function money(value) { return new Intl.NumberFormat(undefined,{style:'currency',currency:currency()}).format(Number(value)||0); }
+  function distance(value) { return `${new Intl.NumberFormat().format(Number(value)||0)} ${unit()}`; }
+  function carName(car) { return car ? `${car.make} ${car.model}`.trim() : 'Vehicle removed'; }
+  function safeCell(text) { const td=document.createElement('td'); td.textContent=escapeText(text); return td; }
+
+  function render() {
+    renderCars(); renderSelects(); renderHistory(); renderStats(); updateUnits();
+  }
+  function renderCars() {
+    const grid=$('carsGrid'); grid.replaceChildren();
+    if (!cars.length) { const empty=document.createElement('div'); empty.className='empty'; empty.style.gridColumn='1/-1'; empty.innerHTML='<strong>Your garage is empty</strong>Add your first vehicle to start tracking its care.'; grid.append(empty); return; }
+    cars.forEach(car=>{
+      const card=document.createElement('article'); card.className='car-card';
+      const top=document.createElement('div'); top.className='car-title';
+      const info=document.createElement('div'); const h=document.createElement('h3'); h.textContent=carName(car); const plate=document.createElement('span'); plate.className='plate'; plate.textContent=car.plate; info.append(h,plate);
+      const year=document.createElement('span'); year.className='muted'; year.textContent=car.year; top.append(info,year);
+      const meta=document.createElement('div'); meta.className='car-meta';
+      const latest=records.filter(r=>r.carId===car.id).sort((a,b)=>b.date.localeCompare(a.date))[0];
+      meta.textContent=latest ? `Latest activity: ${latest.date} · ${distance(latest.odometer)}` : 'No activity recorded yet';
+      const actions=document.createElement('div'); actions.className='car-actions';
+      const edit=document.createElement('button'); edit.className='btn btn-secondary btn-small'; edit.textContent='Edit'; edit.type='button'; edit.onclick=()=>openCarModal(car);
+      const del=document.createElement('button'); del.className='btn btn-danger btn-small'; del.textContent='Delete'; del.type='button'; del.onclick=()=>deleteCar(car.id);
+      const log=document.createElement('button'); log.className='btn btn-primary btn-small'; log.textContent='Add record'; log.type='button'; log.onclick=()=>{$('recordCar').value=car.id;$('recordPanel').scrollIntoView({behavior:'smooth'});};
+      actions.append(log,edit,del); card.append(top,meta,actions); grid.append(card);
+    });
+  }
+  function renderSelects() {
+    const recordCar=$('recordCar'), filter=$('filterCar'), oldCar=recordCar.value, oldFilter=filter.value;
+    recordCar.replaceChildren(); filter.replaceChildren();
+    const all=document.createElement('option'); all.value='all'; all.textContent='All vehicles'; filter.append(all);
+    cars.forEach(car=>{const a=document.createElement('option');a.value=car.id;a.textContent=carName(car);recordCar.append(a);const b=a.cloneNode(true);filter.append(b);});
+    if (cars.some(c=>c.id===oldCar)) recordCar.value=oldCar;
+    if (oldFilter==='all'||cars.some(c=>c.id===oldFilter)) filter.value=oldFilter;
+    $('noCarsNotice').classList.toggle('hidden',cars.length>0);
+    $('recordForm').querySelectorAll('input,select,button[type=submit]').forEach(el=>el.disabled=!cars.length);
+  }
+  function renderHistory() {
+    const body=$('historyBody'); body.replaceChildren();
+    let list=records.filter(r=>($('filterCar').value==='all'||r.carId===$('filterCar').value)&&($('filterType').value==='all'||r.type===$('filterType').value));
+    list.sort((a,b)=>$('sortOrder').value==='newest' ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date));
+    $('historyEmpty').classList.toggle('hidden',list.length>0);
+    list.forEach(record=>{
+      const tr=document.createElement('tr'); const car=cars.find(c=>c.id===record.carId);
+      tr.append(safeCell(carName(car)),safeCell(record.date));
+      const kind=safeCell(record.type==='maintenance'?(record.serviceType||'Maintenance'):'Mileage update'); const pill=document.createElement('span');pill.className=`pill ${record.type==='mileage'?'mileage':''}`;pill.textContent=record.type==='mileage'?'Mileage':'Service';kind.append(document.createTextNode(' '),pill);tr.append(kind);
+      tr.append(safeCell(distance(record.odometer)),safeCell(record.type==='maintenance'?money(record.cost):'—'));
+      const actions=safeCell(''); actions.className='row-actions';
+      const edit=document.createElement('button');edit.className='btn btn-secondary btn-small';edit.type='button';edit.textContent='Edit';edit.onclick=()=>editRecord(record.id);
+      const del=document.createElement('button');del.className='btn btn-danger btn-small';del.type='button';del.textContent='Delete';del.onclick=()=>deleteRecord(record.id);
+      actions.append(edit,del);tr.append(actions);body.append(tr);
+    });
+  }
+  function renderStats() {
+    $('statCars').textContent=cars.length; $('vehicleCountHero').textContent=cars.length;
+    $('statServices').textContent=records.filter(r=>r.type==='maintenance').length;
+    $('statCost').textContent=money(records.filter(r=>r.type==='maintenance').reduce((s,r)=>s+(Number(r.cost)||0),0));
+    const latest=records.slice().sort((a,b)=>b.date.localeCompare(a.date))[0];
+    $('statOdometer').textContent=latest?distance(latest.odometer):'—';
+  }
+  function updateUnits() {
+    document.querySelectorAll('.unit-label').forEach(el=>el.textContent=unit());
+    document.querySelectorAll('.currency-label').forEach(el=>el.textContent=currency());
+  }
+  function showCarModal() {
+    editingCarId=null; $('carForm').reset(); $('carModalTitle').textContent='Add a vehicle'; $('carModal').classList.remove('hidden'); $('carMake').focus();
+  }
+  function openCarModal(car) {
+    editingCarId=car.id; $('carModalTitle').textContent='Edit vehicle';
+    $('carMake').value=car.make;$('carModel').value=car.model;$('carYear').value=car.year;$('carPlate').value=car.plate;
+    $('carModal').classList.remove('hidden');$('carMake').focus();
+  }
+  function closeCarModal() {$('carModal').classList.add('hidden');}
+  function deleteCar(id) {
+    const car=cars.find(c=>c.id===id); if(!car)return;
+    if(!confirm(`Delete ${carName(car)} and all of its records? This cannot be undone.`))return;
+    cars=cars.filter(c=>c.id!==id);records=records.filter(r=>r.carId!==id);persist();render();notify('Vehicle deleted.');
+  }
+  function resetRecordForm() {
+    editingRecordId=null;$('recordForm').reset();$('recordDate').value=today();$('recordFormTitle').textContent='Add a record';$('saveRecordBtn').textContent='Save record';$('cancelEditBtn').classList.add('hidden');toggleRecordFields();
+  }
+  function toggleRecordFields() {
+    const mileage=$('recordKind').value==='mileage';
+    $('serviceField').classList.toggle('hidden',mileage);$('costField').classList.toggle('hidden',mileage);$('notesField').classList.toggle('hidden',mileage);
+    $('recordCost').required=!mileage;
+  }
+  function editRecord(id) {
+    const r=records.find(x=>x.id===id);if(!r)return;
+    editingRecordId=id;$('recordCar').value=r.carId;$('recordKind').value=r.type;$('recordDate').value=r.date;$('serviceType').value=r.serviceType||'Oil change';$('recordOdometer').value=r.odometer;$('recordCost').value=r.cost??'';$('recordNotes').value=r.notes||'';
+    $('recordFormTitle').textContent='Edit record';$('saveRecordBtn').textContent='Update record';$('cancelEditBtn').classList.remove('hidden');toggleRecordFields();$('recordPanel').scrollIntoView({behavior:'smooth'});
+  }
+  function deleteRecord(id) {if(!confirm('Delete this record?'))return;records=records.filter(r=>r.id!==id);persist();render();notify('Record deleted.');}
+  function exportData() {
+    const payload={app:'Roadwise',version:2,exportedAt:new Date().toISOString(),settings:{unit:unit(),currency:currency()},cars,records};
+    const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`roadwise-backup-${today()}.json`;a.click();URL.revokeObjectURL(url);notify('Backup exported.');
+  }
+
+  $('addCarBtn').addEventListener('click',showCarModal);$('closeCarModal').addEventListener('click',closeCarModal);$('cancelCarModal').addEventListener('click',closeCarModal);
+  $('carModal').addEventListener('click',e=>{if(e.target===$('carModal'))closeCarModal();});
+  $('carForm').addEventListener('submit',e=>{
+    e.preventDefault();const data={make:$('carMake').value.trim(),model:$('carModel').value.trim(),year:Number($('carYear').value),plate:$('carPlate').value.trim()};
+    if(!data.make||!data.model||!data.plate||data.year<1900||data.year>2100){notify('Please check the vehicle details.');return;}
+    if(editingCarId){Object.assign(cars.find(c=>c.id===editingCarId),data);notify('Vehicle updated.');}else{cars.push({id:uid(),...data});notify('Vehicle added.');}
+    persist();closeCarModal();render();
+  });
+  $('recordKind').addEventListener('change',toggleRecordFields);
+  $('recordForm').addEventListener('submit',e=>{
+    e.preventDefault();if(!cars.length)return;
+    const type=$('recordKind').value, carId=$('recordCar').value, date=$('recordDate').value, odometer=Number($('recordOdometer').value), cost=Number($('recordCost').value);
+    if(!cars.some(c=>c.id===carId)||!date||!Number.isFinite(odometer)||odometer<0){notify('Please enter valid record details.');return;}
+    const previous=records.filter(r=>r.carId===carId&&r.id!==editingRecordId).sort((a,b)=>b.date.localeCompare(a.date))[0];
+    if(previous&&odometer<Number(previous.odometer)&&!confirm(`This is lower than the latest recorded odometer (${distance(previous.odometer)}). Save anyway?`))return;
+    const record={id:editingRecordId||uid(),carId,type,date,odometer,serviceType:type==='maintenance'?$('serviceType').value:'',cost:type==='maintenance'?cost:0,notes:type==='maintenance'?$('recordNotes').value.trim():''};
+    if(type==='maintenance'&&(!Number.isFinite(cost)||cost<0)){notify('Please enter a valid cost.');return;}
+    if(editingRecordId){records=records.map(r=>r.id===editingRecordId?record:r);notify('Record updated.');}else{records.push(record);notify('Record saved.');}
+    persist();resetRecordForm();render();
+  });
+  $('cancelEditBtn').addEventListener('click',resetRecordForm);
+  ['filterCar','filterType','sortOrder'].forEach(id=>$(id).addEventListener('change',renderHistory));
+  ['unitSetting','currencySetting'].forEach(id=>$(id).addEventListener('change',()=>{updateUnits();renderCars();renderHistory();renderStats();}));
+  $('exportBtn').addEventListener('click',exportData);
+  $('recordDate').value=today();load();render();
+})();
+</script>
+</body>
+</html>
