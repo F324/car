@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Europe Road Vignettes & Tolls — Official Links and Prices</title>
+<meta name="description" content="Interactive map of Europe with official motorway vignette and toll purchase links and price information.">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script><script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+<style>
+:root{--ink:#17263c;--muted:#607087;--blue:#174a7e;--pale:#eef4fa;--line:#dbe4ee}
+*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#102d4d,#1d5b8c);color:white;padding:38px max(22px,calc((100% - 1180px)/2))}
+header h1{font-size:clamp(28px,4vw,42px);line-height:1.12;margin:0 0 12px}header p{max-width:760px;margin:0;color:#e0eaf4}
+main{max-width:1180px;margin:26px auto;padding:0 18px}.notice{background:#fff8e9;border:1px solid #f1d8a8;border-radius:12px;padding:13px 16px;margin-bottom:20px;color:#664b1c}
+.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 3px 14px #1a365008}
+h2{font-size:22px;margin:0 0 8px}.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+#map{width:100%;height:520px;display:block;background:#f1f6fa;border-radius:12px}.country{stroke:#fff;stroke-width:.7;cursor:pointer}.country:hover{stroke:#17263c;stroke-width:1.5;opacity:.85}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 0;font-size:13px;color:var(--muted)}.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+#detail{min-height:290px}.pill{display:inline-block;padding:4px 9px;border-radius:20px;background:var(--pale);font-size:12px;font-weight:650;color:var(--blue);margin:3px 4px 7px 0}
+a{color:#145c9b}a.button{display:inline-block;background:var(--blue);color:white;text-decoration:none;padding:9px 13px;border-radius:8px;font-weight:650;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f1f5f9;color:#34465d}td small{display:block;color:var(--muted)}.scroll{overflow-x:auto}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.filters input,.filters select{padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:white}
+footer{max-width:1180px;margin:22px auto 42px;padding:0 18px;color:var(--muted);font-size:13px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}#map{height:390px}}
+</style></head>
+<body>
+<header><h1>Europe road vignettes & tolls</h1><p>Interactive country map, official purchase portals and a passenger-car price guide. Select a country on the map or search the table.</p></header>
+<main>
+<div class="notice"><strong>Price guide — checked for the 2026 tariff year.</strong> Prices are for ordinary passenger cars where a fixed rate is available. Local currency is shown as charged by the authority. Vehicle class, emissions, weight, trailer rules and route-specific charges can change the amount. Confirm the live price on the official portal before travel.</div>
+<div class="grid">
+<section class="card"><h2>Click a country on the map</h2><p class="sub">Orange: time-based vignette · Blue: toll roads / distance charges · Green: generally no general motorway toll for private cars · Grey: check local rules.</p>
+<svg id="map" viewBox="0 0 900 520" role="img" aria-label="Clickable map of Europe"></svg>
+<div class="legend"><span><i class="dot" style="background:#e7a23b"></i>Vignette</span><span><i class="dot" style="background:#3679a8"></i>Route / distance tolls</span><span><i class="dot" style="background:#a9cdb5"></i>Generally no general motorway toll for cars</span><span><i class="dot" style="background:#d7dee7"></i>Check local rules</span></div></section>
+<aside class="card" id="detail"><h2>Country details</h2><p class="sub">Choose a highlighted country to see its payment system and official website.</p><p>Not every road charge is a vignette: some countries charge by distance, toll booth, bridge, tunnel or specific motorway section.</p></aside>
+</div>
+<section class="card" style="margin-top:18px"><h2>Vignette price table</h2><p class="sub">Standard passenger car / up to 3.5 t where applicable. Hungary uses D1 category. Romania pricing varies by vehicle category and emissions class.</p>
+<div class="filters"><input id="search" type="search" placeholder="Search country…"><select id="type"><option value="">All payment types</option><option>Vignette</option></select></div>
+<div class="scroll"><table><thead><tr><th>Country</th><th>Payment</th><th>Shorter validity</th><th>Longer validity</th><th>Official purchase / rates</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="card" style="margin-top:18px"><h2>Other common road-charge systems</h2><p class="sub">No nationwide time-based passenger-car vignette in the same way; selected roads, bridges, tunnels or urban zones may still cost money.</p><div class="scroll"><table><thead><tr><th>Country</th><th>Typical system for cars</th><th>Official information</th></tr></thead><tbody id="other"></tbody></table></div></section>
+</main>
+<footer><p><strong>Important:</strong> “No general motorway vignette” does not mean every road is free. Check route-specific tolls before departure. This independent guide is not a toll operator. Official links open in a new tab; tariffs may change during the year.</p><p>Map boundaries are loaded from a public geographic dataset. A country not listed in the vignette table may still have toll roads or local charges.</p></footer>
+<script>
+const data=[
+{n:"Austria",iso:"AUT",kind:"Vignette",short:"1 day €9.60 · 10 days €12.80 · 2 months €32.00",long:"Annual €106.80",url:"https://shop.asfinag.at/en/",info:"https://www.asfinag.at/en/toll/vignette/",note:"Separate section tolls apply on certain routes. 2027 rates change from 1 January; check ASFINAG if travelling in 2027."},
+{n:"Switzerland",iso:"CHE",kind:"Vignette",short:"Annual only: CHF 40",long:"Valid 1 Dec preceding year to 31 Jan following year (14 months)",url:"https://via.admin.ch/shop/",info:"https://www.bazg.admin.ch/bazg/en/home/information-individuals/vehicles-and-road-taxes/vignette.html",note:"No short-term vignette. Buy before using chargeable motorways."},
+{n:"Czechia",iso:"CZE",kind:"Vignette",short:"1 day 230 CZK · 10 days 300 CZK · 30 days 480 CZK",long:"365 days 2,570 CZK",url:"https://edalnice.cz/en/",info:"https://edalnice.cz/en/",note:"Standard fuel vehicle rates; reduced rates or exemptions may apply to eligible vehicles."},
+{n:"Slovakia",iso:"SVK",kind:"Vignette",short:"1 day €8.10 · 10 days €10.80 · 30 days €17.10",long:"365 days €90",url:"https://eznamka.sk/en/",info:"https://eznamka.sk/en/evignettes/types-and-prices",note:"Check vehicle and trailer combination rules before purchase."},
+{n:"Hungary",iso:"HUN",kind:"Vignette",short:"D1: 1 day 5,550 HUF · 10 days 6,900 HUF · monthly 11,170 HUF",long:"National annual 61,760 HUF",url:"https://ematrica.nemzetiutdij.hu/",info:"https://nemzetiutdij.hu/en/e-vignette/tolls/e-vignette-rates",note:"D1 category. County and regional products also exist; check the current official rate list."},
+{n:"Slovenia",iso:"SVN",kind:"Vignette",short:"7 days €16 · 1 month €32",long:"Annual €117.50",url:"https://evinjeta.dars.si/en",info:"https://evinjeta.dars.si/en",note:"Prices shown for passenger-car class 2A. Vehicle height above the front axle can affect classification."},
+{n:"Bulgaria",iso:"BGR",kind:"Vignette",short:"Weekend €9 · 1 week €13 · 1 month €27",long:"3 months €48 · annual €87",url:"https://web.bgtoll.bg/",info:"https://web.bgtoll.bg/",note:"For vehicles up to 3.5 t. Check current validity products and trailer requirements on BGTOLL."},
+{n:"Romania",iso:"ROU",kind:"Vignette",short:"1 / 10 / 30 / 60 days and 12 months",long:"Price varies by vehicle category and emissions class",url:"https://www.erovinieta.ro/",info:"https://www.cnadnr.ro/en/rovinieta",note:"Use the official portal to calculate the correct price for your vehicle; a single passenger-car amount can be misleading."}
+];
+const other=[
+["Finland","No general motorway vignette for private cars.","https://www.fintraffic.fi/en"],
+["Estonia","No general passenger-car motorway vignette; heavy goods vehicles are charged.","https://www.transpordiamet.ee/en"],
+["Latvia","Road user charge mainly applies to certain goods vehicles, not ordinary private cars.","https://www.lvvignette.eu/"],
+["Lithuania","Road user charge mainly applies to buses and goods vehicles, not ordinary private cars.","https://keliumokestis.lt/"],
+["Poland","Tolls on selected motorway sections; rules depend on road, operator and vehicle class.","https://etoll.gov.pl/en/"],
+["Germany","No general passenger-car motorway toll; some tunnels and environmental-zone rules.","https://www.toll-collect.de/en/"],
+["France","Mostly distance-based motorway tolls; some free sections.","https://www.autoroutes.fr/en/"],
+["Italy","Mostly distance-based motorway tolls; some free sections.","https://www.autostrade.it/en/"],
+["Spain","Most motorways are toll-free, but selected toll roads remain.","https://www.autopistas.com/"],
+["Croatia","Distance-based motorway tolls.","https://www.hac.hr/en"],
+["Serbia","Distance-based tolls at toll stations / electronic toll collection.","https://www.putevi-srbije.rs/index.php/en/"],
+["Greece","Toll plazas on motorways and selected bridges / tunnels.","https://www.neaodos.gr/"],
+["Portugal","Electronic and conventional toll roads, depending on route.","https://www.portugaltolls.com/en"],
+["Turkey","HGS electronic toll collection on tolled motorways and bridges.","https://www.kgm.gov.tr/Sayfalar/KGM/SiteEng/Root/MainPageEnglish.aspx"]
+];
+const rows=document.getElementById('rows');
+function render(q=""){rows.innerHTML=data.filter(x=>x.n.toLowerCase().includes(q)).map(x=>`<tr><td><strong>${x.n}</strong></td><td><span class="pill">${x.kind}</span></td><td>${x.short}</td><td>${x.long}</td><td><a href="${x.url}" target="_blank" rel="noopener">Official portal ↗</a><small><a href="${x.info}" target="_blank" rel="noopener">Rates / rules</a></small></td></tr>`).join('')}
+render();document.getElementById('search').addEventListener('input',e=>render(e.target.value.toLowerCase()));
+document.getElementById('other').innerHTML=other.map(x=>`<tr><td><strong>${x[0]}</strong></td><td>${x[1]}</td><td><a href="${x[2]}" target="_blank" rel="noopener">Official information ↗</a></td></tr>`).join('');
+function show(d){document.getElementById('detail').innerHTML=`<h2>${d.n}</h2><span class="pill">${d.kind}</span><p>${d.short}</p><p><strong>Longer option:</strong> ${d.long}</p><p>${d.note}</p><a class="button" href="${d.url}" target="_blank" rel="noopener">Open official portal ↗</a><p><a href="${d.info}" target="_blank" rel="noopener">Official rates and rules</a></p>`}
+const svg=d3.select("#map"),g=svg.append("g"),projection=d3.geoMercator().center([17,53]).scale(690).translate([450,270]),path=d3.geoPath(projection);
+const vignette=new Set(data.map(d=>d.iso)),tolls=new Set(["FRA","ITA","ESP","PRT","GRC","HRV","SRB","POL","NOR","SWE","DNK"]),free=new Set(["FIN","DEU","BEL","NLD","LUX","EST","LVA","LTU","IRL"]);
+const num={"AUT":"040","CHE":"756","CZE":"203","SVK":"703","HUN":"348","SVN":"705","BGR":"100","ROU":"642"},byNum=Object.fromEntries(data.map(d=>[num[d.iso],d]));
+function fill(f){return vignette.has(Object.keys(num).find(k=>num[k]===String(f.id).padStart(3,"0")))? "#e7a23b":tolls.has(f.properties?.iso_a3)?"#3679a8":free.has(f.properties?.iso_a3)?"#a9cdb5":"#d7dee7"}
+fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json").then(r=>r.json()).then(world=>{
+const features=topojson.feature(world,world.objects.countries).features;
+g.selectAll("path").data(features).join("path").attr("class","country").attr("d",path).attr("fill",f=>fill(f)).on("click",(ev,f)=>{const d=byNum[String(f.id).padStart(3,"0")];if(d)show(d);else document.getElementById('detail').innerHTML=`<h2>Country selected</h2><p>See the other road-charge table below for official information. This country is not in the vignette price table.</p>`}).append("title").text(f=>byNum[String(f.id).padStart(3,"0")]?.n||"Country");
+}).catch(()=>{document.getElementById('map').insertAdjacentHTML('afterend','<p>Map unavailable right now. The official links and tables remain usable.</p>')});
+</script></body></html>
